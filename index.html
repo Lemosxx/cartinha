@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para o Amor da Minha Vida 💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffcad4;
+            --env-color: #f08080;
+            --env-front: #f4978e;
+            --env-side: #ffb5a7;
+            --text-color: #d85252;
+            --paper-color: #fdf5e6; 
+            --line-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Caveat', cursive;
+            perspective: 2000px;
+            overscroll-behavior: none;
+        }
+
+        /* Corações SVG Clean */
+        .heart-fall {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            pointer-events: none;
+            z-index: 100;
+            animation: float 4s ease-in-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            20% { opacity: 1; transform: translateY(80vh) scale(1.1); }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        #instruction {
+            position: fixed;
+            bottom: 8%;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px 30px;
+            border-radius: 30px;
+            color: var(--text-color);
+            font-size: 1.4rem;
+            z-index: 1000;
+            pointer-events: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: opacity 0.4s;
+        }
+
+        .valentine {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--env-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 20;
+        }
+
+        .envelope-label {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            z-index: 40;
+            font-size: 1.1rem;
+            color: white;
+            transition: opacity 0.3s;
+        }
+
+        .envelope:before {
+            content: "";
+            position: absolute;
+            z-index: 25;
+            border-top: 110px solid transparent;
+            border-right: 160px solid var(--env-front);
+            border-bottom: 110px solid var(--env-front);
+            border-left: 160px solid var(--env-side);
+        }
+
+        .lid {
+            position: absolute;
+            width: 0;
+            height: 0;
+            z-index: 30;
+            border-top: 120px solid var(--env-color);
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+
+        .heart-seal {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #ff4d6d;
+            z-index: 35;
+            top: 105px;
+            left: 145px;
+            transform: rotate(-45deg);
+            transition: opacity 0.3s;
+        }
+        .heart-seal:before, .heart-seal:after {
+            content: ""; position: absolute; width: 30px; height: 30px;
+            background-color: #ff4d6d; border-radius: 50%;
+        }
+        .heart-seal:before { top: -15px; left: 0; }
+        .heart-seal:after { left: 13px; top: 0; }
+
+        /* CARTA */
+        .letter {
+            position: absolute;
+            width: 280px;
+            height: 150px; 
+            top: 30px;
+            left: 20px;
+            z-index: 10;
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .paper-part {
+            position: absolute;
+            width: 100%;
+            height: 152px; 
+            background-color: var(--paper-color);
+            background-image: linear-gradient(var(--line-color) 1px, transparent 1px);
+            background-size: 100% 26px;
+            box-sizing: border-box;
+            padding: 15px 20px;
+            border: 1px solid rgba(0,0,0,0.08);
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* O segredo: o conteúdo só aparece quando desdobrado */
+        .content-wrapper {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            width: 100%;
+        }
+
+        .paper-top {
+            top: -151px;
+            transform-origin: bottom;
+            transform: rotateX(-179.9deg);
+            transition: transform 0.7s ease;
+            z-index: 3;
+        }
+
+        .paper-bottom {
+            top: 151px;
+            transform-origin: top;
+            transform: rotateX(179.9deg);
+            transition: transform 0.7s ease;
+            z-index: 3;
+        }
+
+        .text-content {
+            font-size: 1.35rem;
+            color: #4e342e;
+            line-height: 26px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Estados de Animação */
+        .open-lid .lid { transform: rotateX(180deg); z-index: 5; }
+        .open-lid .heart-seal, .open-lid .envelope-label { opacity: 0; }
+
+        .pull-card .letter {
+            transform: translateY(-130px); 
+            z-index: 50;
+        }
+
+        .unfold .valentine { transform: translateY(110px); }
+        .unfold .letter { transform: translateY(-160px); z-index: 50; }
+        .unfold .paper-top, .unfold .paper-bottom { transform: rotateX(0deg); }
+        .unfold .content-wrapper { opacity: 1; transition-delay: 0.6s; }
+
+    </style>
+</head>
+<body>
+
+    <div id="instruction">Toque no coração para abrir ❤️</div>
+
+    <div class="valentine" id="cardContainer">
+        <div class="envelope">
+            <div class="envelope-label">Para o amor da minha vida</div>
+            <div class="lid"></div>
+            <div class="heart-seal"></div>
+            
+            <div class="letter">
+                <div class="paper-part paper-top">
+                    <div class="content-wrapper">
+                        <h2 style="color: #d85252; margin: 0; font-size: 1.7rem;">Minha princesa! </h2>
+                        <p class="text-content">Espero que você saiba o quanto você significa para mim, o quanto seus abraços me confortam,</p>
+                    </div>
+                </div>
+                <div class="paper-part paper-middle">
+                    <div class="content-wrapper">
+                        <p class="text-content">o quanto seus elogios me fazem sorrir, o quanto eu amo passar tempo com você e o quanto eu me importo com você. </p>
+                    </div>
+                </div>
+                <div class="paper-part paper-bottom">
+                    <div class="content-wrapper">
+                        <p class="text-content" style="color: #d85252; display: inline;">Você é o amor da minha vida!</p>
+                        <p style="text-align: center; font-size: 2.2rem; margin-top: 5px;">💖</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('cardContainer');
+        const instruction = document.getElementById('instruction');
+        let step = 0;
+        let heartInterval;
+
+        const messages = ["Toque no coração ❤️", "Puxe a carta 💌", "Desdobre 📖", "Toque para fechar ✨"];
+
+        function startHearts() {
+            if (heartInterval) return;
+            heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-fall');
+                heart.innerHTML = `<svg viewBox="0 0 32 32"><path d="M16 28.5L13.8 26.3C6.4 19.8 2 15.8 2 10.5C2 6.4 5.4 3 9.5 3C11.9 3 14.1 4.1 15.6 6C16 6.5 16.5 6.5 16.9 6C18.4 4.1 20.6 3 23 3C27.1 3 30.5 6.4 30.5 10.5C30.5 15.8 26.1 19.8 18.7 26.3L16 28.5Z" fill="#ff4d6d"/></svg>`;
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's'; 
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 400);
+        }
+
+        card.addEventListener('click', () => {
+            if (step === 0) {
+                card.classList.add('open-lid');
+                step++;
+                instruction.innerText = messages[step];
+            } else if (step === 1) {
+                card.classList.add('pull-card');
+                startHearts();
+                step++;
+                instruction.innerText = messages[step];
+            } else if (step === 2) {
+                card.classList.add('unfold');
+                step++;
+                instruction.innerText = messages[step];
+                setTimeout(() => { instruction.style.opacity = "0"; }, 5000);
+            } else {
+                // VOLTA REALISTA: Primeiro dobra, depois desce
+                card.classList.remove('unfold'); // Começa a dobrar
+                instruction.style.opacity = "1";
+                instruction.innerText = "Fechando...";
+                
+                setTimeout(() => {
+                    card.classList.remove('pull-card'); // Depois que dobrou, ela desce
+                    clearInterval(heartInterval);
+                    heartInterval = null;
+                    setTimeout(() => {
+                        card.classList.remove('open-lid'); // Fecha a tampa por último
+                        step = 0;
+                        instruction.innerText = messages[0];
+                    }, 600);
+                }, 700); // Tempo exato da animação de dobra
+            }
+        });
+    </script>
+</body>
+</html>
